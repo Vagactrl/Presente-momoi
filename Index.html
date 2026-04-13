@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Jackie ❤️</title>
+
+  <!-- Fonte gótica -->
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Tela surpresa -->
+  <div class="tela-inicial" onclick="entrar()">
+    <h1>❤️ Clica aqui ❤️</h1>
+    <p>espero que goste hehe</p>
+  </div>
+
+  <!-- Conteúdo -->
+  <div class="conteudo" id="conteudo">
+    <div class="card">
+      <h2>❤️ momoi ❤️</h2>
+      <p id="mensagem">aperta o botão bobão</p>
+      <button onclick="mostrarMensagem()">Clique aqui</button>
+    </div>
+  </div>
+
+  <!-- Música -->
+  <audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    let intervalo;
+
+    function entrar() {
+      document.querySelector(".tela-inicial").style.display = "none";
+      document.getElementById("conteudo").style.display = "flex";
+      document.getElementById("musica").play();
+
+      intervalo = setInterval(criarCoracao, 250);
+    }
+
+    function mostrarMensagem() {
+      const texto = "Jackie, eu queria que palavras fossem suficientes pra mostrar tudo que eu sinto por você, mas a verdade é que nem perto disso chega. Você é, sem dúvida, a pessoa mais especial da minha vida. Eu tenho um orgulho enorme de quem você é, da sua força, da sua essência e de tudo que você enfrenta todos os dias.\n\nEu te amo de um jeito que vai além do que eu consigo explicar. Você foi, é, e sempre será a maior benção que Oxóssi colocou na minha vida. E junto com a Nini, vocês são o maior presente que eu poderia receber.\n\nObrigado por existir, por ser quem você é, e por fazer parte da minha vida. Nunca esqueça o quanto você é incrível, forte e especial. Eu te amo mais do que palavras podem dizer ❤️";
+
+      let i = 0;
+      const p = document.getElementById("mensagem");
+      p.innerHTML = "";
+
+      function escrever() {
+        if (i < texto.length) {
+          const char = texto.charAt(i);
+          p.innerHTML += char === "\n" ? "<br>" : char;
+          i++;
+          setTimeout(escrever, 40);
+        }
+      }
+
+      escrever();
+    }
+
+    function criarCoracao() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerText = "❤️";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+      heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+  </script>
+
+</body>
+</html>
